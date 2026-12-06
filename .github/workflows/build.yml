@@ -30,10 +30,11 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Download project
+      - name: Extract project
         run: |
-          curl -L -o project.zip "https://github.com/nyocotbalikinamba-dev/EXAM_SMP_53/raw/refs/heads/main/EXAM_SMP_53_Simulator_Project.zip"
-          unzip -q project.zip -d source
+          mkdir -p source
+          unzip -t EXAM_SMP_53_Simulator_Project.zip
+          unzip -q EXAM_SMP_53_Simulator_Project.zip -d source
 
       - name: Build APK
         run: gradle -p source assembleDebug
